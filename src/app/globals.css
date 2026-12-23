@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-olive-700: #5e6520;
+  --color-olive-500: #747c27;
+  --color-gold-500: #e3b02c;
+  --color-gold-300: #f2d27a;
+  --color-gold-100: #fdf5dc;
+  --color-error: #a61b1b;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-saira), sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #000;
+}
+
+/* Dithered circle around the form, #747c27 at 40%. Phones have no room beside the form, so they skip it. */
+@media (min-width: 640px) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.4;
+    image-rendering: pixelated;
+  }
+
+  body::before {
+    background: url("/images/patterns/circle.png") center / 2592px 1536px no-repeat;
+  }
+}
+
+/* The dots thicken around the mouse. The 12px lines them up with the circle's dots. */
+@media (min-width: 640px) and (hover: hover) {
+  body::after {
+    background: url("/images/patterns/dots.png") calc(50% + 12px) calc(50% + 12px) / 24px 24px;
+    mask-image: radial-gradient(circle 150px at var(--mouse-x, -200px) var(--mouse-y, -200px), #000 10%, transparent);
+  }
+}
+
+@utility olive-gradient {
+  @media screen {
+    background: linear-gradient(160deg, #a3ad45, var(--color-olive-500) 45%, var(--color-olive-700));
+  }
+}
+
+@utility doodles {
+  background-image: url("/images/patterns/doodles.svg");
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wobble 0.6s steps(3) 8;
+  }
+}
+
+@utility doodles-light {
+  /* Smooth, not dithered: dots behind the fields are tiring to read. */
+  background:
+    url("/images/patterns/doodles-light.svg"),
+    radial-gradient(circle, #fff 25%, #dfe2c3);
+}
+
+/* Dots stream off the runner for a few seconds, then it rests. */
+@utility runner {
+  background: url("/images/patterns/runner-frames.png") 0 0 / 400% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      stream 0.5s steps(4) 9,
+      run-in 0.8s ease-out;
+  }
+}
+
+/* Mouse over, or tap on a phone: the dots stream again. */
+@utility runner-again {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stream-again 0.5s steps(4) 9;
+  }
+}
+
+@utility pen-line {
+  background: url("/images/patterns/pen-line.svg") bottom / 100% 7px no-repeat;
+}
+
+@utility pen-ring {
+  background: url("/images/patterns/pen-ring.svg") center / 100% 100% no-repeat;
+}
+
+@utility pen-ring-gold {
+  background: url("/images/patterns/pen-ring-gold.svg") center / 100% 100% no-repeat;
+}
+
+@utility pen-ring-error {
+  background: url("/images/patterns/pen-ring-error.svg") center / 100% 100% no-repeat;
+}
+
+/* Torn-ticket teeth along the bottom of the receipt. */
+@utility ticket {
+  padding-bottom: 10px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) top / 20px calc(100% - 1px) repeat-x;
+}
+
+@utility pen-box {
+  border: 6px solid transparent;
+  border-image: url("/images/patterns/box-olive.svg") 7 / 6px stretch;
+}
+
+@utility pen-box-gold {
+  border-image-source: url("/images/patterns/box-gold.svg");
+}
+
+@utility pen-box-error {
+  border: 6px solid transparent;
+  border-image: url("/images/patterns/box-error.svg") 7 / 6px stretch;
+}
+
+/* Draws itself from left to right as it scrolls into view. Always visible where unsupported. */
+@utility draw-in {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 14%;
+    }
+  }
+}
+
+@utility wiggle-checked {
+  @media (prefers-reduced-motion: no-preference) {
+    &:has(:checked) svg {
+      animation: wiggle 0.5s ease-in-out;
+    }
+  }
+}
+
+@keyframes wobble {
+  to { background-position-y: -450px; }
+}
+
+@keyframes stream {
+  to { background-position-x: 133.333%; }
+}
+
+@keyframes stream-again {
+  to { background-position-x: 133.333%; }
+}
+
+@keyframes run-in {
+  from { transform: translateX(-28px); opacity: 0; }
+}
+
+@keyframes draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes wiggle {
+  25% { transform: rotate(-14deg) scale(1.12); }
+  60% { transform: rotate(10deg) scale(1.08); }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+/* The slanted edge shared by section headings and tabs. */
+@utility slant-end {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+@utility slant-both {
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
