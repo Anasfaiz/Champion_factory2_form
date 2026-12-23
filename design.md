@@ -62,7 +62,7 @@ Gold is never used for text on white, because it is too light to read.
 
 ## Printed form (A4, one page)
 
-[Champions Factory 2 registration form](docs/champions-factory-2-registration-form.pdf): blank, for printing in bulk.
+[Champions Factory 2 registration form](docs/CF-2_registration-form.pdf): blank, for printing in bulk.
 
 Same design and fields as the online form, plus S. No., date, time slot and signatures.
 To make it again after a change: open `/blank-form` in Chrome, print, and save as PDF with background graphics on.

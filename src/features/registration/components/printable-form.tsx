@@ -124,7 +124,7 @@ export const PrintableForm = () => (
     <Section title="Parents / Guardian Details" mark={<Mark name="trophy" />}>
       <div className={styles.grid}>
         <Line label="Father's / guardian's name" span={6} required />
-        <Digits label="Guardian's contact" span={6} groups={[10]} required />
+        <Digits label="Parent / Guardian Contact" span={6} groups={[10]} required />
         <Ticks label="Occupation" span={12} options={occupations} />
         <Line label="Full address" span={12} required />
         <Line label="Email ID" span={5} />
@@ -147,8 +147,8 @@ export const PrintableForm = () => (
       <div className={styles.grid}>
         <Ticks label="Sport" span={6} options={sports} required />
         <Ticks label="Payment option" span={6} options={paymentMethods} required />
-        <Line label="Date (filled by staff)" span={6} />
-        <Line label="Time slot (filled by staff)" span={6} />
+        <Line label="Date" span={6} />
+        <Line label="Time slot" span={6} />
       </div>
     </Section>
 

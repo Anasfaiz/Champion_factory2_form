@@ -36,7 +36,7 @@ const required: Partial<Record<TextField, string>> = {
   aadhaarNumber: "Enter the Aadhaar card number",
   sport: "Select a sport",
   guardianName: "Enter the father's or guardian's name",
-  guardianContactNumber: "Enter the father's or guardian's number",
+  guardianContactNumber: "Enter the parent's or guardian's number",
   address: "Enter the full address",
   paymentMethod: "Select how you will pay",
 };

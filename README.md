@@ -17,7 +17,7 @@ npm run build
 design.md                     colours, layout and form rules
 backend.md                    how the frontend works, for the backend developer (start here)
 docs/api-contract.md          exact request and response fields
-docs/champions-factory-2-registration-form.pdf   the A4 form to print
+docs/CF-2_registration-form.pdf   the A4 form to print
 docs/design/                  receipt and design pictures
 public/images/brand/          logo
 public/images/patterns/       dithered and hand-drawn patterns

@@ -7,8 +7,8 @@ import { bindInput, type SectionProps } from "./section-props";
 export const GuardianSection = ({ form }: SectionProps) => (
   <FormSection id="guardian" title="Parents / Guardian Details" mark={marks.trophy}>
     <TextField label="Father's / guardian's name" required className="col-span-6" {...bindInput(form, "guardianName")} />
-    <TextField label="Guardian's contact" required type="tel" inputMode="numeric" className="col-span-3" {...bindInput(form, "guardianContactNumber")} />
-    <SelectField label="Occupation" options={occupations} className="col-span-3" {...bindInput(form, "guardianOccupation")} />
+    <TextField label="Parent / Guardian Contact" required type="tel" inputMode="numeric" className="col-span-6" {...bindInput(form, "guardianContactNumber")} />
+    <SelectField label="Occupation" options={occupations} className="col-span-6" {...bindInput(form, "guardianOccupation")} />
     {form.values.guardianOccupation === "other" && (
       <TextField label="Other occupation" className="col-span-6" {...bindInput(form, "guardianOccupationOther")} />
     )}
